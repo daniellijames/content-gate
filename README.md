@@ -48,7 +48,9 @@ chars, AI-image disclosure flag.
   `--json` parity).
 - **Deterministic by construction**: no network, no time, no randomness.
   `json.dumps(report, sort_keys=True)` is byte-stable for a given input.
-- **Zero runtime dependencies**: Python 3.9+ standard library only.
+- **Zero runtime dependencies**: Python 3.9+ standard library only (CI runs
+  3.11–3.13 — the versions on GitHub's current runners; the 3.9/3.10 floor
+  holds because the code uses no 3.10+ syntax).
 
 ## How to run it
 
