@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "defaults": {"severity": "warn"},
+  "rules": [
+    {"id": "reading-level", "name": "Reading level", "description": "Copy must stay at or below the configured grade level (default 12).", "check": "reading_level", "max_grade": 12, "severity": "warn", "enabled": true},
+    {"id": "cta-limit", "name": "One clear call to action", "description": "More than two distinct CTA families dilutes the single action the post should take.", "check": "count", "max_count": 2, "severity": "warn", "enabled": true, "message": "More than one distinct call to action; keep a single clear next step.", "patterns": ["\\b(sign up|register now|book (a |an |your )?(free|no[- ]?cost) (demo|call|consultation))\\b", "\\b(claim (your|the) (free )?(trial|coupon|offer))\\b", "\\b(schedule (a |your )?(demo|call))\\b"]},
+    {"id": "banned-superlatives", "name": "Unverified superlatives", "description": "Absolute claims that need substantiation.", "check": "pattern", "severity": "warn", "enabled": true, "message": "Absolute claim found; back it with evidence or soften it.", "patterns": ["\\b(best|guaranteed|100% (safe|effective|guaranteed)|proven (miracle|cure))\\b"]},
+    {"id": "post-length", "name": "Post length", "description": "Keep generated posts inside sane bounds.", "check": "length", "min_chars": 40, "max_chars": 5000, "severity": "warn", "enabled": true},
+    {"id": "ai-image-disclosure", "name": "AI image disclosure", "description": "Flag AI-generated imagery so it can be disclosed.", "check": "provenance", "severity": "warn", "enabled": true}
+  ]
+}
